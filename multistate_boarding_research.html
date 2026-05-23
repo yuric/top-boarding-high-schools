@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boarding School Research: TX, CA, CO, NM — Top 3 Per State</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #8e44ad;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --info: #2980b9;
+            --warning: #f39c12;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+            --tx-color: #bf5700;
+            --ca-color: #003262;
+            --co-color: #4a148c;
+            --nm-color: #c62828;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            color: #333;
+            background: #fafafa;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 50px 0 40px;
+            text-align: center;
+        }
+        header h1 { font-size: 2.2em; margin-bottom: 10px; letter-spacing: -0.5px; }
+        header p { font-size: 1.1em; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+        .subtitle { font-style: italic; margin-top: 8px; font-size: 0.95em; opacity: 0.8; }
+
+        /* Navigation */
+        .nav-bar {
+            background: white;
+            border-bottom: 3px solid var(--secondary);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-bar .container { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .nav-bar a {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-tx { background: #fff3e0; color: var(--tx-color); border: 2px solid var(--tx-color); }
+        .nav-ca { background: #e3f2fd; color: var(--ca-color); border: 2px solid var(--ca-color); }
+        .nav-co { background: #f3e5f5; color: var(--co-color); border: 2px solid var(--co-color); }
+        .nav-nm { background: #ffebee; color: var(--nm-color); border: 2px solid var(--nm-color); }
+        .nav-scholarships { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+        .nav-bar a:hover { transform: translateY(-2px); box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+
+        /* Sections */
+        section { padding: 50px 0; }
+        section:nth-child(even) { background: white; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-header h2 {
+            font-size: 1.9em;
+            margin-bottom: 8px;
+        }
+        .section-header .state-badge {
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .badge-tx { background: var(--tx-color); }
+        .badge-ca { background: var(--ca-color); }
+        .badge-co { background: var(--co-color); }
+        .badge-nm { background: var(--nm-color); }
+        .badge-scholarships { background: var(--success); }
+
+        /* School Cards */
+        .school-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--secondary);
+            position: relative;
+        }
+        .school-card.rank-1 { border-left-color: #f1c40f; }
+        .school-card.rank-2 { border-left-color: #95a5a6; }
+        .school-card.rank-3 { border-left-color: #cd6155; }
+        .rank-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.1em;
+        }
+        .rank-1 .rank-badge { background: #f1c40f; color: #333; }
+        .rank-2 .rank-badge { background: #95a5a6; }
+        .rank-3 .rank-badge { background: #cd6155; }
+        .school-card h3 { font-size: 1.4em; margin-bottom: 5px; color: var(--primary); }
+        .school-meta { color: #666; font-size: 0.9em; margin-bottom: 15px; }
+        .school-meta span { margin-right: 15px; }
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        .tag-religious { background: #fce4ec; color: #c62828; }
+        .tag-girls { background: #f3e5f5; color: #6a1b9a; }
+        .tag-arts { background: #fff3e0; color: #e65100; }
+        .tag-niche { background: #e8f5e9; color: #2e7d32; }
+        .tag-secular { background: #e3f2fd; color: #1565c0; }
+
+        .why-box {
+            background: linear-gradient(135deg, #f8f9fa, #e8f5e9);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-top: 15px;
+            border-left: 3px solid var(--success);
+        }
+        .why-box strong { color: var(--success); }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 12px 8px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+        .stat-item .stat-value { font-size: 1.1em; font-weight: bold; color: var(--primary); }
+        .stat-item .stat-label { font-size: 0.75em; color: #666; margin-top: 3px; }
+
+        /* Music Programs */
+        .programs-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .program-tag {
+            background: #ede7f6;
+            color: #4a148c;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.78em;
+        }
+
+        /* Scholarship Section */
+        .scholarship-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        .scholarship-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .scholarship-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .scholarship-table tr:hover { background: #f5f5f5; }
+        .likelihood-high { color: var(--success); font-weight: bold; }
+        .likelihood-medium { color: var(--warning); font-weight: bold; }
+        .likelihood-future { color: var(--info); font-weight: bold; }
+
+        /* State Programs */
+        .state-program {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .state-program h4 { color: var(--primary); margin-bottom: 8px; }
+        .state-program .amount { font-size: 1.3em; font-weight: bold; color: var(--success); }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.85em;
+        }
+        .comparison-table th {
+            background: var(--dark);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .comparison-table td {
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        .comparison-table tr:nth-child(even) { background: #f9f9f9; }
+
+        /* Action Items */
+        .action-box {
+            background: linear-gradient(135deg, #1a1a2e, #4a148c);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .action-box h3 { color: #f1c40f; margin-bottom: 15px; }
+        .action-box ol { padding-left: 20px; }
+        .action-box li { margin-bottom: 10px; line-height: 1.6; }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--secondary);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--secondary);
+        }
+        .timeline-item .date { font-weight: bold; color: var(--secondary); font-size: 0.85em; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        footer p { opacity: 0.7; font-size: 0.9em; }
+
+        /* Important Note */
+        .important-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        .important-note strong { color: #856404; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6em; }
+            .school-card { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-bar .container { gap: 5px; }
+            .nav-bar a { padding: 6px 10px; font-size: 0.8em; }
+        }
+
+        @media print {
+            .nav-bar { display: none; }
+            .school-card { break-inside: avoid; }
+            section { padding: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Boarding School Research: Multi-State Analysis</h1>
+        <p>Top 3 Christian/Religious & All-Girls Boarding Schools per State for a Musically Gifted 14-Year-Old</p>
+        <p class="subtitle">Texas &bull; California &bull; Colorado &bull; New Mexico — Research completed May 2026</p>
+    </div>
+</header>
+
+<nav class="nav-bar">
+    <div class="container">
+        <a href="#texas" class="nav-tx">Texas</a>
+        <a href="#california" class="nav-ca">California</a>
+        <a href="#colorado" class="nav-co">Colorado</a>
+        <a href="#new-mexico" class="nav-nm">New Mexico</a>
+        <a href="#scholarships" class="nav-scholarships">Scholarships & Aid</a>
+        <a href="#comparison" class="nav-tx">Comparison</a>
+        <a href="#action-plan" class="nav-ca">Action Plan</a>
+    </div>
+</nav>
+
+<!-- STUDENT PROFILE -->
+<section style="background: linear-gradient(135deg, #f3e5f5, #e8eaf6); padding: 30px 0;">
+    <div class="container">
+        <h2 style="text-align:center; margin-bottom: 20px;">Student Profile Summary</h2>
+        <div class="stats-grid" style="max-width: 800px; margin: 0 auto;">
+            <div class="stat-item"><div class="stat-value">14</div><div class="stat-label">Age</div></div>
+            <div class="stat-item"><div class="stat-value">~4.0</div><div class="stat-label">GPA</div></div>
+            <div class="stat-item"><div class="stat-value">2 yrs</div><div class="stat-label">Music Training</div></div>
+            <div class="stat-item"><div class="stat-value">AZ</div><div class="stat-label">Resident</div></div>
+            <div class="stat-item"><div class="stat-value">&lt;$80K</div><div class="stat-label">Household Income</div></div>
+            <div class="stat-item"><div class="stat-value">9th</div><div class="stat-label">Entering Grade</div></div>
+        </div>
+        <p style="text-align:center; margin-top: 15px; font-size: 0.9em; color: #555;">
+            <strong>Strengths:</strong> Vocal performance (2 years formal training), piano, multiple drama roles, performed at Chandler Center for the Arts main venue, outdoor performances, strong interest in psychology/psychiatry, fast learner, near-4.0 GPA.
+        </p>
+    </div>
+</section>
+
+<!-- TEXAS -->
+<section id="texas">
+    <div class="container">
+        <div class="section-header">
+            <span class="state-badge badge-tx">LONE STAR STATE</span>
+            <h2>Texas — Top 3 Boarding Schools</h2>
+            <p>Texas offers the strongest selection of Christian boarding schools in this region, with 3 excellent faith-based options.</p>
+        </div>
+
+        <!-- TX #1 -->
+        <div class="school-card rank-1">
+            <div class="rank-badge">#1</div>
+            <h3>The Brook Hill School</h3>
+            <div class="school-meta">
+                <span>Bullard, TX (East Texas)</span>
+            </div>
+            <span class="tag tag-religious">Christian (Non-Denominational)</span>
+            <span class="tag tag-niche">Niche: A+</span>
+            <span class="tag tag-arts">Strong Arts</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$56,995</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">9:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">71%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">40%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$22,000</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">900</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> 29 AP &amp; Dual Credit courses (national avg is 16). 100% college acceptance rate. 70% of faculty hold advanced degrees. AP Psychology available.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Drama</span>
+                <span class="program-tag">Choir</span>
+                <span class="program-tag">String Orchestra</span>
+                <span class="program-tag">Guitar</span>
+                <span class="program-tag">Jazz Band</span>
+                <span class="program-tag">Musical Theatre</span>
+                <span class="program-tag">Visual Arts</span>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #1:</strong> Best overall Christian boarding school in Texas. Named #1 private school in East Texas for 6 consecutive years by Niche. Christ-centered worldview with rigorous college prep. International community (28 countries represented). State-of-the-art boarding facilities with en-suite bathrooms. Notable alumni include a Juilliard violist and a Princeton admit on full QuestBridge scholarship. Not therapeutic — designed for high-achieving, motivated students.
+            </div>
+        </div>
+
+        <!-- TX #2 -->
+        <div class="school-card rank-2">
+            <div class="rank-badge">#2</div>
+            <h3>St. Stephen's Episcopal School</h3>
+            <div class="school-meta">
+                <span>Austin, TX (Texas Hill Country)</span>
+            </div>
+            <span class="tag tag-religious">Episcopal</span>
+            <span class="tag tag-niche">Niche: A+</span>
+            <span class="tag tag-arts">Theatre Academy</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$81,750</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">8:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">39%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">22%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$38,384</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">714</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> Highest SAT scores of any boarding school in Texas. Pioneering co-educational Episcopal school. Psychology offered as Social Science Seminar.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Orchestra</span>
+                <span class="program-tag">Jazz Band</span>
+                <span class="program-tag">Guitar Ensemble</span>
+                <span class="program-tag">Thunder Drums</span>
+                <span class="program-tag">Private Music Lessons</span>
+                <span class="program-tag">Advanced Music Theory</span>
+                <span class="program-tag">Year-Round Theatre Academy</span>
+                <span class="program-tag">Dance</span>
+                <span class="program-tag">Film</span>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #2:</strong> Most academically rigorous boarding school in Texas with a dedicated year-round Theatre Focus Academy — perfect for a student with drama and performance background. 370-acre campus in the Texas Hill Country. Extensive music offerings including private lessons. The Theatre Academy provides immersive, year-round training that would complement her Chandler Center performance experience.
+            </div>
+        </div>
+
+        <!-- TX #3 -->
+        <div class="school-card rank-3">
+            <div class="rank-badge">#3</div>
+            <h3>San Marcos Academy</h3>
+            <div class="school-meta">
+                <span>San Marcos, TX (Texas Hill Country)</span>
+            </div>
+            <span class="tag tag-religious">Baptist</span>
+            <span class="tag tag-niche">Niche: A+</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$53,264</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">8:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">80%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">40%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$10,725</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">333</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> College prep with dual-credit and AP courses. Dual-credit Psychology (PSYC 1301). Accommodated Learning Program available. Junior ROTC leadership training.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Theatre (Spring Musical)</span>
+                <span class="program-tag">Concert Band</span>
+                <span class="program-tag">Orchestra</span>
+                <span class="program-tag">Vocals</span>
+                <span class="program-tag">Visual Arts</span>
+                <span class="program-tag">Improvisation</span>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #3:</strong> Most affordable Christian boarding option in Texas. Strong Baptist values with structured environment. Dual-credit psychology course available (college credit in high school). Since 1907 — over a century of tradition. High acceptance rate (80%) makes admission very likely. Good fit for families seeking faith-based education with affordability.
+            </div>
+        </div>
+
+        <div class="important-note">
+            <strong>Texas Note:</strong> The new Texas Education Freedom Accounts (TEFA) program provides $10,474/year for private school students. However, this requires Texas residency. If your family relocates to Texas, this becomes a powerful funding source. The 2027-28 interest list is now open.
+        </div>
+    </div>
+</section>
+
+<!-- CALIFORNIA -->
+<section id="california">
+    <div class="container">
+        <div class="section-header">
+            <span class="state-badge badge-ca">GOLDEN STATE</span>
+            <h2>California — Top 3 Boarding Schools</h2>
+            <p>California offers the most boarding school options (15 total) with strong Catholic and arts-focused schools ideal for a musically gifted student.</p>
+        </div>
+
+        <!-- CA #1 -->
+        <div class="school-card rank-1">
+            <div class="rank-badge">#1</div>
+            <h3>Santa Catalina School</h3>
+            <div class="school-meta">
+                <span>Monterey, CA (Central Coast)</span>
+            </div>
+            <span class="tag tag-religious">Catholic</span>
+            <span class="tag tag-girls">ALL-GIRLS</span>
+            <span class="tag tag-niche">Niche: A+</span>
+            <span class="tag tag-arts">Performing Arts Certificate</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$79,300</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">8:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">~100%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">42%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$34,645</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">215</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> College prep with Global Leadership Certificate and Visual &amp; Performing Arts Certificate programs. Signature Marine Ecology Research Program. Small, intimate learning environment.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Ballet/Pointe</span>
+                <span class="program-tag">Choir</span>
+                <span class="program-tag">Contemporary Dance</span>
+                <span class="program-tag">Hip-Hop Dance</span>
+                <span class="program-tag">Instrumental Ensemble</span>
+                <span class="program-tag">Jazz Dance</span>
+                <span class="program-tag">Musical Theatre Dance</span>
+                <span class="program-tag">Private Music Lessons</span>
+                <span class="program-tag">Tap Dance</span>
+                <span class="program-tag">Theatre</span>
+                <span class="program-tag">Photography</span>
+            </div>
+            <p style="margin-top:8px; font-size:0.9em;"><em>Facilities: 500-seat performing arts center, 150-seat recital hall, dedicated dance studio</em></p>
+
+            <div class="why-box">
+                <strong>Why #1:</strong> The only Catholic ALL-GIRLS boarding school in California — perfectly matches both criteria (religious + all-girls). Exceptional performing arts facilities including a 500-seat theater. Visual &amp; Performing Arts Certificate Program provides structured arts training. 42% receive financial aid with generous average awards. Empowering all-girls environment fosters confidence and leadership. Open acceptance means admission is virtually guaranteed.
+            </div>
+        </div>
+
+        <!-- CA #2 -->
+        <div class="school-card rank-2">
+            <div class="rank-badge">#2</div>
+            <h3>Woodside Priory School</h3>
+            <div class="school-meta">
+                <span>Portola Valley, CA (Silicon Valley)</span>
+            </div>
+            <span class="tag tag-religious">Catholic (Benedictine)</span>
+            <span class="tag tag-niche">Niche: A+</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$93,490</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">7:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">30%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">16%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">—</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">425</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> Rigorous college prep. AP Psychology available. Only boarding school in Silicon Valley. 10 minutes from Stanford University. Founded by Hungarian monks in 1957.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Acting</span>
+                <span class="program-tag">Improvisation</span>
+                <span class="program-tag">Directing</span>
+                <span class="program-tag">Musical Theater</span>
+                <span class="program-tag">Choir</span>
+                <span class="program-tag">Wind Symphony</span>
+                <span class="program-tag">Jazz Ensemble</span>
+                <span class="program-tag">String Ensemble</span>
+                <span class="program-tag">Handbell Choir</span>
+                <span class="program-tag">Guitar</span>
+                <span class="program-tag">Percussion</span>
+                <span class="program-tag">Music Theory</span>
+                <span class="program-tag">Composition</span>
+                <span class="program-tag">Shakespeare</span>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #2:</strong> Catholic Benedictine tradition with an extraordinarily comprehensive performing arts program. The breadth of music offerings (from Jazz Ensemble to Handbell Choir to Composition) is unmatched. AP Psychology available. Silicon Valley location provides unique networking and cultural opportunities. Highly selective (30% acceptance) indicates strong academic community.
+            </div>
+        </div>
+
+        <!-- CA #3 -->
+        <div class="school-card rank-3">
+            <div class="rank-badge">#3</div>
+            <h3>Idyllwild Arts Academy</h3>
+            <div class="school-meta">
+                <span>Idyllwild, CA (San Jacinto Mountains)</span>
+            </div>
+            <span class="tag tag-secular">Secular</span>
+            <span class="tag tag-niche">Niche: A+</span>
+            <span class="tag tag-arts">Premier Arts School</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$77,500</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">5:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">65%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">60%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$30,000</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">280</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> Dual curriculum: pre-professional arts training + college-prep academics. Intro to Psychology AND AP Psychology both available. Students choose an arts major.</p>
+            
+            <p style="margin-top:10px;"><strong>Arts Majors Available:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Music (Classical)</span>
+                <span class="program-tag">Music (Jazz)</span>
+                <span class="program-tag">Songwriting</span>
+                <span class="program-tag">Dramatic Arts</span>
+                <span class="program-tag">Dance</span>
+                <span class="program-tag">Visual Arts</span>
+                <span class="program-tag">Fashion Design</span>
+                <span class="program-tag">Film & Digital Media</span>
+                <span class="program-tag">Creative Writing</span>
+                <span class="program-tag">Interdisciplinary Arts</span>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #3:</strong> While not religious, this is included because it is the premier arts boarding school in the western United States and the strongest possible match for a musically gifted student. Students major in their art form with pre-professional training. 60% receive financial aid (highest percentage of any school researched) with an average award of $30,000. Both psychology courses available. 205-acre mountain campus. Internationally acclaimed. The ideal school if arts development is the top priority.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COLORADO -->
+<section id="colorado">
+    <div class="container">
+        <div class="section-header">
+            <span class="state-badge badge-co">CENTENNIAL STATE</span>
+            <h2>Colorado — Top 3 Boarding Schools</h2>
+            <p>Colorado has 4 boarding schools, none of which are religious or all-girls. These are included as strong secular options with good arts programs.</p>
+        </div>
+
+        <div class="important-note">
+            <strong>Important:</strong> Colorado has NO Christian/religious boarding schools and NO all-girls boarding schools. All options below are secular and co-educational. They are included because the user requested Colorado research, and these schools offer strong programs that may fit the student's profile.
+        </div>
+
+        <!-- CO #1 -->
+        <div class="school-card rank-1">
+            <div class="rank-badge">#1</div>
+            <h3>Fountain Valley School of Colorado</h3>
+            <div class="school-meta">
+                <span>Colorado Springs, CO</span>
+            </div>
+            <span class="tag tag-secular">Secular</span>
+            <span class="tag tag-niche">Niche: A+</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$75,900</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">6:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">70%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">45%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$28,000</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">220</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> Over 100 courses available. Strong college prep. Western Immersion Program unique to this school.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Theater Arts I-IV</span>
+                <span class="program-tag">Concert Choir</span>
+                <span class="program-tag">Instrumental Music</span>
+                <span class="program-tag">Select Ensembles</span>
+                <span class="program-tag">Music Theory</span>
+                <span class="program-tag">Composition</span>
+                <span class="program-tag">Winter Musical</span>
+            </div>
+            <p style="margin-top:8px; font-size:0.9em;"><em>Three theatrical productions per year including a winter musical</em></p>
+
+            <div class="why-box">
+                <strong>Why #1:</strong> Best boarding school in Colorado. Spectacular 1,100-acre prairie campus with a 40-acre Mountain Campus. Closest Colorado boarding school to Arizona (Colorado Springs). Strong theater program with 3 productions/year. 45% receive financial aid. Unique Western Immersion and equestrian programs. Nation's largest indoor high school climbing wall. Concert Choir and Composition courses align with music interests.
+            </div>
+        </div>
+
+        <!-- CO #2 -->
+        <div class="school-card rank-2">
+            <div class="rank-badge">#2</div>
+            <h3>Colorado Rocky Mountain School</h3>
+            <div class="school-meta">
+                <span>Carbondale, CO</span>
+            </div>
+            <span class="tag tag-secular">Secular</span>
+            <span class="tag tag-niche">Niche: A+</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$77,500</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">5:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">60%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">43%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$36,492</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">165</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> College prep integrated with experiential learning. 21-day backcountry trip each year. Active curriculum philosophy. No AP Psychology listed.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Art Survey</span>
+                <span class="program-tag">Ceramics</span>
+                <span class="program-tag">Drawing & Painting</span>
+                <span class="program-tag">Silversmithing</span>
+                <span class="program-tag">Blacksmithing</span>
+                <span class="program-tag">Glassblowing</span>
+                <span class="program-tag">Music</span>
+                <span class="program-tag">Drama Production</span>
+                <span class="program-tag">Coffee House Performances</span>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #2:</strong> Most selective boarding school in Colorado (60% acceptance). Highest average financial aid award ($36,492). Intimate community of just 165 students with 5:1 ratio. Unique experiential learning including 21-day backcountry expeditions. Coffee House performances provide informal performance opportunities. 325-acre historic ranch setting. Ideal for a student who thrives in small, close-knit communities.
+            </div>
+        </div>
+
+        <!-- CO #3 -->
+        <div class="school-card rank-3">
+            <div class="rank-badge">#3</div>
+            <h3>Colorado Timberline Academy</h3>
+            <div class="school-meta">
+                <span>Durango, CO</span>
+            </div>
+            <span class="tag tag-secular">Secular (Non-Traditional)</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">~$55,000</div><div class="stat-label">Boarding/Year (est.)</div></div>
+                <div class="stat-item"><div class="stat-value">5:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">90%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">—</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">—</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">40</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> Non-traditional college prep. Outdoor-focused experiential education. Very small school with individualized attention.</p>
+
+            <div class="why-box">
+                <strong>Why #3:</strong> Smallest and most accessible option with 90% acceptance rate. Only 40 students means extremely personalized education. Non-traditional approach suits students who learn differently. Located in beautiful Durango. However, limited arts/music programs compared to other options — best suited if outdoor education and small community are priorities over arts.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEW MEXICO -->
+<section id="new-mexico">
+    <div class="container">
+        <div class="section-header">
+            <span class="state-badge badge-nm">LAND OF ENCHANTMENT</span>
+            <h2>New Mexico — Top 3 Boarding Schools</h2>
+            <p>New Mexico has extremely limited boarding school options. Only one school meets the Christian/religious criteria.</p>
+        </div>
+
+        <div class="important-note">
+            <strong>Important:</strong> New Mexico has very few boarding schools. Menaul School is the only faith-based boarding option. The other two are included for completeness but have significant limitations for this student's profile.
+        </div>
+
+        <!-- NM #1 -->
+        <div class="school-card rank-1">
+            <div class="rank-badge">#1</div>
+            <h3>Menaul School</h3>
+            <div class="school-meta">
+                <span>Albuquerque, NM</span>
+            </div>
+            <span class="tag tag-religious">Presbyterian (Faith-Informed)</span>
+            <span class="tag tag-niche">Niche: A</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">$53,000</div><div class="stat-label">Boarding/Year</div></div>
+                <div class="stat-item"><div class="stat-value">8:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">~100%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">60%</div><div class="stat-label">Receive Aid</div></div>
+                <div class="stat-item"><div class="stat-value">$10,000</div><div class="stat-label">Avg Aid Award</div></div>
+                <div class="stat-item"><div class="stat-value">215</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> "World Smart" education philosophy. AP Psychology available. 100% college acceptance rate. International diversity with 28 countries represented. Corio Aspiring Innovators Scholarship Program.</p>
+            
+            <p style="margin-top:10px;"><strong>Music &amp; Arts Programs:</strong></p>
+            <div class="programs-list">
+                <span class="program-tag">Visual Arts</span>
+                <span class="program-tag">Music</span>
+                <span class="program-tag">Drama</span>
+                <span class="program-tag">Ceramics</span>
+                <span class="program-tag">Luanem Gallery</span>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #1:</strong> The ONLY faith-based boarding school in New Mexico. Presbyterian heritage with "faith-informed" approach. Remarkable international diversity (28 countries). 100% college acceptance rate. Open enrollment means guaranteed admission. 60% receive financial aid. Corio Aspiring Innovators Scholarship could be a strong fit. AP Psychology available. 4,500+ community service hours annually shows values alignment. Closest to Arizona of NM options.
+            </div>
+        </div>
+
+        <!-- NM #2 -->
+        <div class="school-card rank-2">
+            <div class="rank-badge">#2</div>
+            <h3>Navajo Preparatory School</h3>
+            <div class="school-meta">
+                <span>Farmington, NM</span>
+            </div>
+            <span class="tag tag-secular">Secular (Tribal)</span>
+            <span class="tag tag-niche">IB World School</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">FREE*</div><div class="stat-label">Tuition</div></div>
+                <div class="stat-item"><div class="stat-value">—</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">—</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">~200</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <p><strong>Academics:</strong> IB World School (International Baccalaureate). Strong academic program. Builds leaders.</p>
+
+            <div class="why-box">
+                <strong>Why #2:</strong> Excellent IB World School with free tuition. However, <strong>primarily serves Navajo and other Native American students</strong>. Accessibility for non-Native students is very limited. Listed for awareness only — may not be a viable option unless the student has Native American heritage.
+            </div>
+        </div>
+
+        <!-- NM #3 -->
+        <div class="school-card rank-3">
+            <div class="rank-badge">#3</div>
+            <h3>New Mexico Military Institute</h3>
+            <div class="school-meta">
+                <span>Roswell, NM</span>
+            </div>
+            <span class="tag tag-secular">State Military</span>
+
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-value">~$14,000</div><div class="stat-label">In-State Tuition</div></div>
+                <div class="stat-item"><div class="stat-value">15:1</div><div class="stat-label">Student-Teacher</div></div>
+                <div class="stat-item"><div class="stat-value">85%</div><div class="stat-label">Acceptance Rate</div></div>
+                <div class="stat-item"><div class="stat-value">871</div><div class="stat-label">Students</div></div>
+            </div>
+
+            <div class="why-box">
+                <strong>Why #3:</strong> Extremely affordable (state-supported). Strong structure and discipline. However, <strong>military-style environment may not suit a creative, arts-focused student</strong>. Co-ed. Large student body. Listed primarily for its affordability and accessibility. Best suited if structure and cost are top priorities over arts programming.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="scholarships" style="background: linear-gradient(135deg, #e8f5e9, #f1f8e9);">
+    <div class="container">
+        <div class="section-header">
+            <span class="state-badge badge-scholarships">FINANCIAL AID</span>
+            <h2>Scholarships, Grants &amp; Financial Aid</h2>
+            <p>Prioritized by likelihood of success for a 14-year-old Arizona-resident girl with strong music/drama background, near-4.0 GPA, and household income under $80K.</p>
+        </div>
+
+        <h3 style="margin-bottom: 15px;">State-Specific Programs</h3>
+
+        <div class="state-program">
+            <h4>Texas Education Freedom Accounts (TEFA) — <span style="color: var(--tx-color);">Texas Only</span></h4>
+            <p class="amount">$10,474/year</p>
+            <p>New in 2026. Requires Texas residency. Applications for 2026-27 are closed, but 2027-28 interest list is open. Priority given to low-income families. At &lt;$80K household income, this family would qualify for priority status.</p>
+            <p><strong>Likelihood:</strong> <span class="likelihood-high">HIGH</span> (if family relocates to TX)</p>
+        </div>
+
+        <div class="state-program">
+            <h4>ACE Scholarships — <span style="color: var(--co-color);">Colorado, New Mexico, Texas</span></h4>
+            <p class="amount">$3,500–$5,000/year (HS average)</p>
+            <p>Income limit: 350% of federal poverty level ($95,620 for family of 3). Family at &lt;$80K qualifies easily. Renewable annually. Application opens after September 15, 2026. Partner schools in all three states.</p>
+            <p><strong>Likelihood:</strong> <span class="likelihood-high">HIGH</span> (income qualifies, renewable)</p>
+        </div>
+
+        <div class="state-program">
+            <h4>Federal Tax Credit for Scholarships (FTCS) — <span style="color: var(--info);">Starting 2027</span></h4>
+            <p class="amount">Varies by SGO (potentially $5,000–$15,000+)</p>
+            <p>New federal program effective January 1, 2027. Colorado and Texas have opted in. California and New Mexico have NOT. Scholarships distributed through nonprofit SGOs. Eligibility: family income below 300% of area median income. Can cover tuition, fees, books, transportation, technology.</p>
+            <p><strong>Likelihood:</strong> <span class="likelihood-future">FUTURE</span> (available 2027 for CO and TX students)</p>
+        </div>
+
+        <div class="state-program">
+            <h4>BASIC Fund — <span style="color: var(--ca-color);">California (Bay Area)</span></h4>
+            <p class="amount">Up to $2,750/year</p>
+            <p>Sliding scale based on income (25-75% of family portion). Primarily for Bay Area schools. Could apply to Woodside Priory. Income-based — family at &lt;$80K would qualify for maximum percentage.</p>
+            <p><strong>Likelihood:</strong> <span class="likelihood-medium">MODERATE</span> (limited to Bay Area schools)</p>
+        </div>
+
+        <h3 style="margin: 30px 0 15px;">School-Specific Financial Aid</h3>
+
+        <table class="scholarship-table">
+            <thead>
+                <tr>
+                    <th>School</th>
+                    <th>% Receiving Aid</th>
+                    <th>Avg Award</th>
+                    <th>Net Cost After Aid</th>
+                    <th>Likelihood</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Idyllwild Arts Academy</strong></td>
+                    <td>60%</td>
+                    <td>$30,000</td>
+                    <td>~$47,500</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Fountain Valley School</strong></td>
+                    <td>45%</td>
+                    <td>$28,000</td>
+                    <td>~$47,900</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>CO Rocky Mountain School</strong></td>
+                    <td>43%</td>
+                    <td>$36,492</td>
+                    <td>~$41,000</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Santa Catalina School</strong></td>
+                    <td>42%</td>
+                    <td>$34,645</td>
+                    <td>~$44,655</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Brook Hill School</strong></td>
+                    <td>40%</td>
+                    <td>$22,000</td>
+                    <td>~$34,995</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>San Marcos Academy</strong></td>
+                    <td>40%</td>
+                    <td>$10,725</td>
+                    <td>~$42,539</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Menaul School</strong></td>
+                    <td>60%</td>
+                    <td>$10,000</td>
+                    <td>~$43,000</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>St. Stephen's Episcopal</strong></td>
+                    <td>22%</td>
+                    <td>$38,384</td>
+                    <td>~$43,366</td>
+                    <td><span class="likelihood-medium">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Woodside Priory</strong></td>
+                    <td>16%</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><span class="likelihood-medium">MODERATE</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin: 30px 0 15px;">National Scholarships (Available Regardless of State)</h3>
+
+        <table class="scholarship-table">
+            <thead>
+                <tr>
+                    <th>Scholarship</th>
+                    <th>Amount</th>
+                    <th>Eligibility</th>
+                    <th>Fit for Profile</th>
+                    <th>Likelihood</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Niche $25K No-Essay</strong></td>
+                    <td>$25,000</td>
+                    <td>All HS students, monthly</td>
+                    <td>Easy apply, no barriers</td>
+                    <td><span class="likelihood-medium">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Scholarships360 No-Essay</strong></td>
+                    <td>$10,000</td>
+                    <td>All grade levels</td>
+                    <td>Easy apply, rolling deadline</td>
+                    <td><span class="likelihood-medium">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Bold.org Music Scholarships</strong></td>
+                    <td>$500–$10,000</td>
+                    <td>Age 14+, HS students</td>
+                    <td>Music background is key strength</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Music for Humanity</strong></td>
+                    <td>From $26K pool</td>
+                    <td>HS students, Feb-Apr</td>
+                    <td>Music focus matches perfectly</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>NFMC Junior Festival</strong></td>
+                    <td>$250–$500</td>
+                    <td>Under 19, through local clubs</td>
+                    <td>Performance experience qualifies</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Marine Band Concerto Competition</strong></td>
+                    <td>$2,500</td>
+                    <td>HS musicians</td>
+                    <td>Instrumental performance</td>
+                    <td><span class="likelihood-medium">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Cody Renard Richard Scholarship</strong></td>
+                    <td>Varies</td>
+                    <td>Grades 9-12, performing arts</td>
+                    <td>Drama + music = strong fit</td>
+                    <td><span class="likelihood-high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Americans United Student Contest</strong></td>
+                    <td>$1,500</td>
+                    <td>Age 14+</td>
+                    <td>Essay-based, thoughtful student</td>
+                    <td><span class="likelihood-medium">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Sallie Mae Monthly Scholarship</strong></td>
+                    <td>$2,000</td>
+                    <td>All students, monthly</td>
+                    <td>No-essay, easy to apply</td>
+                    <td><span class="likelihood-medium">MODERATE</span></td>
+                </tr>
+                <tr>
+                    <td><strong>YoungArts Competition</strong></td>
+                    <td>Up to $10,000</td>
+                    <td>Ages 15-18 / Grades 10-12</td>
+                    <td>PERFECT fit — apply at 15</td>
+                    <td><span class="likelihood-future">FUTURE (2027+)</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="important-note" style="margin-top: 25px;">
+            <strong>Key Insight — Stacking Strategy:</strong> Financial aid from the school itself (need-based) can often be combined with external scholarships. For example, at Brook Hill: School aid ($22,000) + ACE Scholarship ($5,000) + TEFA if TX resident ($10,474) could reduce the $56,995 boarding cost to approximately $19,521/year. At Idyllwild Arts: School aid ($30,000) + Bold.org music scholarship ($2,000) + other external aid could bring the $77,500 cost down to under $40,000.
+        </div>
+    </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <h2>Side-by-Side Comparison: All 12 Schools</h2>
+        </div>
+
+        <div style="overflow-x: auto;">
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>School</th>
+                    <th>State</th>
+                    <th>Religious</th>
+                    <th>Boarding Cost</th>
+                    <th>Aid %</th>
+                    <th>Music/Arts</th>
+                    <th>Psychology</th>
+                    <th>Accept Rate</th>
+                    <th>Niche</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background:#fff8e1;">
+                    <td><strong>Brook Hill</strong></td>
+                    <td>TX</td>
+                    <td>Christian</td>
+                    <td>$56,995</td>
+                    <td>40%</td>
+                    <td>Strong</td>
+                    <td>AP Psych</td>
+                    <td>71%</td>
+                    <td>A+</td>
+                </tr>
+                <tr>
+                    <td><strong>St. Stephen's</strong></td>
+                    <td>TX</td>
+                    <td>Episcopal</td>
+                    <td>$81,750</td>
+                    <td>22%</td>
+                    <td>Excellent</td>
+                    <td>Yes</td>
+                    <td>39%</td>
+                    <td>A+</td>
+                </tr>
+                <tr>
+                    <td><strong>San Marcos</strong></td>
+                    <td>TX</td>
+                    <td>Baptist</td>
+                    <td>$53,264</td>
+                    <td>40%</td>
+                    <td>Good</td>
+                    <td>Dual-Credit</td>
+                    <td>80%</td>
+                    <td>A+</td>
+                </tr>
+                <tr style="background:#e3f2fd;">
+                    <td><strong>Santa Catalina</strong></td>
+                    <td>CA</td>
+                    <td>Catholic/Girls</td>
+                    <td>$79,300</td>
+                    <td>42%</td>
+                    <td>Excellent</td>
+                    <td>No</td>
+                    <td>~100%</td>
+                    <td>A+</td>
+                </tr>
+                <tr>
+                    <td><strong>Woodside Priory</strong></td>
+                    <td>CA</td>
+                    <td>Catholic</td>
+                    <td>$93,490</td>
+                    <td>16%</td>
+                    <td>Excellent</td>
+                    <td>AP Psych</td>
+                    <td>30%</td>
+                    <td>A+</td>
+                </tr>
+                <tr>
+                    <td><strong>Idyllwild Arts</strong></td>
+                    <td>CA</td>
+                    <td>Secular</td>
+                    <td>$77,500</td>
+                    <td>60%</td>
+                    <td>Premier</td>
+                    <td>AP Psych</td>
+                    <td>65%</td>
+                    <td>A+</td>
+                </tr>
+                <tr style="background:#f3e5f5;">
+                    <td><strong>Fountain Valley</strong></td>
+                    <td>CO</td>
+                    <td>Secular</td>
+                    <td>$75,900</td>
+                    <td>45%</td>
+                    <td>Strong</td>
+                    <td>Unknown</td>
+                    <td>70%</td>
+                    <td>A+</td>
+                </tr>
+                <tr>
+                    <td><strong>CO Rocky Mtn</strong></td>
+                    <td>CO</td>
+                    <td>Secular</td>
+                    <td>$77,500</td>
+                    <td>43%</td>
+                    <td>Good</td>
+                    <td>No</td>
+                    <td>60%</td>
+                    <td>A+</td>
+                </tr>
+                <tr>
+                    <td><strong>CO Timberline</strong></td>
+                    <td>CO</td>
+                    <td>Secular</td>
+                    <td>~$55,000</td>
+                    <td>—</td>
+                    <td>Limited</td>
+                    <td>No</td>
+                    <td>90%</td>
+                    <td>—</td>
+                </tr>
+                <tr style="background:#ffebee;">
+                    <td><strong>Menaul School</strong></td>
+                    <td>NM</td>
+                    <td>Presbyterian</td>
+                    <td>$53,000</td>
+                    <td>60%</td>
+                    <td>Moderate</td>
+                    <td>AP Psych</td>
+                    <td>~100%</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td><strong>Navajo Prep</strong></td>
+                    <td>NM</td>
+                    <td>Secular</td>
+                    <td>FREE*</td>
+                    <td>100%</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td><strong>NM Military Inst.</strong></td>
+                    <td>NM</td>
+                    <td>Secular</td>
+                    <td>$14,000</td>
+                    <td>—</td>
+                    <td>Limited</td>
+                    <td>—</td>
+                    <td>85%</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+
+        <p style="font-size: 0.85em; color: #666; margin-top: 10px;">* Navajo Prep is free but primarily serves Native American students. NM Military Institute tuition is for in-state; out-of-state is ~$21,000.</p>
+    </div>
+</section>
+
+<!-- ACTION PLAN -->
+<section id="action-plan" style="background: #f5f5f5;">
+    <div class="container">
+        <div class="section-header">
+            <h2>Recommended Action Plan &amp; Timeline</h2>
+        </div>
+
+        <div class="action-box">
+            <h3>Top Recommendations for This Student</h3>
+            <ol>
+                <li><strong>Best Overall Match (Faith + Arts + Affordability):</strong> The Brook Hill School, TX — Christian, strong arts, AP Psych, 40% get aid, Juilliard alumni, reasonable acceptance rate. With TEFA + school aid + ACE, could be very affordable.</li>
+                <li><strong>Best for Arts Development:</strong> Idyllwild Arts Academy, CA — 60% get aid ($30K avg), music major available, AP Psych, pre-professional training. Not religious but unmatched for music.</li>
+                <li><strong>Best for Empowerment (Faith + All-Girls):</strong> Santa Catalina School, CA — Catholic, all-girls, performing arts certificate, 42% get aid, open admission.</li>
+                <li><strong>Best Value (Faith + Accessible):</strong> San Marcos Academy, TX — Baptist, $53K boarding, 80% acceptance, dual-credit psych, most affordable Christian option.</li>
+            </ol>
+        </div>
+
+        <h3 style="margin: 30px 0 15px;">Application Timeline</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="date">Summer 2026 (NOW)</div>
+                <p>Begin building performance portfolio (recordings, programs from Chandler Center). Research and schedule campus visits. Apply to Bold.org music scholarships. Sign up for TEFA 2027-28 interest list.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="date">September 2026</div>
+                <p>ACE Scholarship applications open (CO, NM, TX). Begin school applications for Fall 2027. Apply to Niche monthly scholarships. Contact schools about financial aid process.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="date">October–December 2026</div>
+                <p>Complete school applications and financial aid forms (SSS/Clarity). Apply to Music for Humanity (Feb-Apr window). Prepare audition materials for Idyllwild Arts if applying.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="date">January–March 2027</div>
+                <p>Financial aid decisions. Apply to Cody Renard Richard Scholarship (March 31 deadline). Complete NFMC Junior Festival participation. Federal Tax Credit scholarships begin (CO, TX).</p>
+            </div>
+            <div class="timeline-item">
+                <div class="date">April–May 2027</div>
+                <p>Enrollment decisions. Compare financial aid packages. Accept best offer. Plan for transition.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="date">Summer 2027 (Age 15)</div>
+                <p>Apply to YoungArts Competition (opens summer for 2028 cycle). Begin sophomore year at chosen boarding school.</p>
+            </div>
+        </div>
+
+        <div class="important-note">
+            <strong>Financial Strategy Note:</strong> At household income under $80K, this family qualifies for need-based aid at virtually every school listed. The key is applying early and to multiple sources. Schools with 40%+ aid rates (Brook Hill, San Marcos, Idyllwild, Menaul, Fountain Valley, CO Rocky Mountain) are the most likely to provide substantial packages. Always negotiate — schools want talented students and may increase offers for strong applicants.
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>Research compiled May 2026. All tuition figures and program details are subject to change. Contact schools directly for the most current information.</p>
+        <p style="margin-top: 10px;">This report covers Texas, California, Colorado, and New Mexico. See separate Arizona report for AZ-specific findings.</p>
+    </div>
+</footer>
+
+</body>
+</html>
