@@ -1,5 +1,7 @@
 # Top Boarding High Schools Research
 
+> **Live Website:** [https://yuric.github.io/top-boarding-high-schools/](https://yuric.github.io/top-boarding-high-schools/)
+
 Comprehensive research into Christian/religious and all-girls boarding high schools with 9th grade programs, along with scholarships and financial aid analysis for a musically gifted 14-year-old student.
 
 ## Contents
